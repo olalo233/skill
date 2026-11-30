@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MANUAL = ['ask-me', 'wait-what']
+MANUAL = ['ask-me', 'wait-what', 'should-i-know']
 AUTO = ['html', 'show-me']
 STRONG = re.compile(r'\b(must|always|proactive|proactively|automatically)\b', re.I)
 
