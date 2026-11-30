@@ -19,18 +19,9 @@
     {
       "name": "diagram-design",
       "suite": "design",
-      "summary": "Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, git graph, swimlane, quad",
+      "summary": "Use when the diagram itself is the deliverable: a polished figure for a README, report, deck or review, beyond a quick Mermaid sketch.",
       "path": "skills/diagram-design/SKILL.md",
       "depends": []
-    },
-    {
-      "name": "eli5",
-      "suite": "base",
-      "summary": "Explain a topic like I'm a 5 year old.",
-      "path": "skills/eli5/SKILL.md",
-      "depends": [
-        "html"
-      ]
     },
     {
       "name": "grill-me",

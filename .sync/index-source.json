@@ -6,7 +6,6 @@
       "skills": [
         "ask-me",
         "wait-what",
-        "eli5",
         "html",
         "show-me"
       ]
@@ -42,9 +41,6 @@
     }
   },
   "depends": {
-    "eli5": [
-      "html"
-    ],
     "show-me": [
       "html"
     ],
@@ -64,6 +60,7 @@
     "*": [
       "adr",
       "brainstorming",
+      "eli5",
       "repo-eval",
       "service-archive",
       "work-archive"

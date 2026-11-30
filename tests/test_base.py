@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MANUAL = ['ask-me', 'wait-what', 'eli5']
+MANUAL = ['ask-me', 'wait-what']
 AUTO = ['html', 'show-me']
 STRONG = re.compile(r'\b(must|always|proactive|proactively|automatically)\b', re.I)
 
@@ -226,14 +226,6 @@ class UpstreamNoticeTests(unittest.TestCase):
             if 'Modified from' not in text or 'MODIFICATIONS.md' not in text:
                 missing.append(str(rel))
         self.assertEqual(missing, [])
-
-    def test_eli5_apache_derivation_is_documented(self):
-        skill = ROOT / 'skills/eli5'
-        self.assertTrue((skill / 'LICENSE').is_file())
-        self.assertTrue((skill / 'MODIFICATIONS.md').is_file())
-        text = (skill / 'SKILL.md').read_text()
-        self.assertIn('Modified from', text)
-        self.assertIn('MODIFICATIONS.md', text)
 
     def test_every_curated_skill_dir_ships_a_license(self):
         for d in sorted((ROOT / 'skills').iterdir()):

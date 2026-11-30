@@ -6,7 +6,7 @@
 
 | 组合 | 技能 | 用途 |
 | --- | --- | --- |
-| 可视化解释 | `html`、`show-me`、`eli5` | 中文阅读排版、图解与浅显解释；共享跟随系统的双色资产 |
+| 可视化解释 | `html`、`show-me` | 中文阅读排版与对话内图解；共享跟随系统的双色资产 |
 | 开发讨论 | `grill-me`、`grilling`、`wait-what` | 明确问题、审视方案、重新解释 |
 | 原型与审查 | `prototype`、`ponytail-review` | 验证具体想法、按需检查过度复杂性 |
 
@@ -19,15 +19,15 @@
 ```bash
 # 全局安装到当前机器的 Codex
 npx skills add https://github.com/olalo233/skill --global --agent codex \
-  --skill html show-me eli5 --yes
+  --skill html show-me --yes
 
 # 同一台机器的多个 agent；只选择实际使用的运行时
 npx skills add https://github.com/olalo233/skill --global \
   --agent codex claude-code gemini-cli opencode \
-  --skill html show-me eli5 --yes
+  --skill html show-me --yes
 ```
 
-`show-me` 和 `eli5` 的 HTML 模式依赖同级 `html`。三个一起安装；只需要 HTML 文档时可仅安装 `html`。其他组合也是可选的，不要用 `--all` 把无关技能或 agent 一起装入。
+`show-me` 的 HTML 模式依赖同级 `html`。两个一起安装；只需要 HTML 文档时可仅安装 `html`。其他组合也是可选的，不要用 `--all` 把无关技能或 agent 一起装入。
 
 项目级安装去掉 `--global`。已有同名技能时先核对并备份本地改动，避免重复副本；后续更新以本仓为来源。无需同时安装原作者仓的同名技能。
 
@@ -42,7 +42,7 @@ git clone --depth 1 https://github.com/olalo233/skill.git
 ## 更新
 
 ```bash
-npx skills update html show-me eli5
+npx skills update html show-me
 ```
 
 更新使用安装器登记的来源，先检查本地是否有未回传的定制。复制安装或离线快照需要重新部署；只有 clone 更新不代表所有 agent 的副本都已更新。

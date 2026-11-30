@@ -217,7 +217,7 @@ class DescriptionLengthTests(unittest.TestCase):
 
     def test_new_skill_descriptions_within_budget(self):
         for name in ('ux-spec', 'system-design', 'api-and-interface-design',
-                     'impeccable'):
+                     'impeccable', 'diagram-design'):
             with self.subTest(skill=name):
                 fm = frontmatter(f'skills/{name}')
                 m = re.search(r'^description: ["\']?(.+?)["\']?\s*$', fm, re.M)

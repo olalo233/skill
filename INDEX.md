@@ -9,7 +9,6 @@ present as sibling directories; they do not need to be read.
 | Skill | Summary | Path | Depends |
 | --- | --- | --- | --- |
 | `ask-me` | Use when the user asks which skill fits a task, or invokes /ask-me to pick and load a skill from this repository's index. | `skills/ask-me/SKILL.md` |  |
-| `eli5` | Explain a topic like I'm a 5 year old. | `skills/eli5/SKILL.md` | html |
 | `html` | Use when the user asks for a visual explanatory document in HTML about a concept, mechanism, or research finding. | `skills/html/SKILL.md` |  |
 | `show-me` | Use when the user asks to see or understand the current topic visually, with concise diagrams, code-shape sketches, and focused HTML artifacts. | `skills/show-me/SKILL.md` | html |
 | `wait-what` | On explicit request, explain an unclear message again in clear Chinese or English without changing the task. | `skills/wait-what/SKILL.md` |  |
@@ -31,7 +30,7 @@ present as sibling directories; they do not need to be read.
 | Skill | Summary | Path | Depends |
 | --- | --- | --- | --- |
 | `api-and-interface-design` | Guides stable API and interface design. | `skills/api-and-interface-design/SKILL.md` |  |
-| `diagram-design` | Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, git graph, swimlane, quad | `skills/diagram-design/SKILL.md` |  |
+| `diagram-design` | Use when the diagram itself is the deliverable: a polished figure for a README, report, deck or review, beyond a quick Mermaid sketch. | `skills/diagram-design/SKILL.md` |  |
 | `system-design` | Design a system from a vague brief to a justified architecture: clarify requirements, estimate scale, lay out components with a C4 Mermaid diagram, weigh trade- | `skills/system-design/SKILL.md` | domain-modeling, grilling |
 | `ux-spec` | Write a UX specification — user journeys, page inventory, state matrix, interaction and copy details — into docs/ux/. | `skills/ux-spec/SKILL.md` | domain-modeling, grilling |
 

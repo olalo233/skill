@@ -8,21 +8,6 @@
   ],
   "sources": [
     {
-      "repo": "anthropics/claude-plugins-community",
-      "revision": "24479d5a1fb7a1c4f068a6d3b74d0c0fbc1acfda",
-      "paths": [
-        {
-          "source": "eli5/skills/eli5",
-          "destination": "skills/eli5"
-        },
-        {
-          "source": "LICENSE",
-          "destination": "licenses/claude-plugins-community-Apache-2.0.txt"
-        }
-      ],
-      "ref": "main"
-    },
-    {
       "repo": "humanlayer/skills",
       "revision": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
       "paths": [

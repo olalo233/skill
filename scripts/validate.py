@@ -42,7 +42,7 @@ for name, path in skills.items():
     if not re.search(r'^description: .+', frontmatter, re.M): errors.append(f'{name}: missing description')
 vendored = {p.parent.name for p in ROOT.glob('vendor/**/SKILL.md')}
 available = set(skills) | vendored
-for name, dependency in [('show-me','html'),('eli5','html'),('grill-me','grilling'),
+for name, dependency in [('show-me','html'),('grill-me','grilling'),
                          ('ux-spec','grilling'),('ux-spec','domain-modeling'),
                          ('system-design','grilling'),('system-design','domain-modeling')]:
     if name in available and dependency not in available:
