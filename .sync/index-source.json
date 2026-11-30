@@ -6,6 +6,7 @@
       "skills": [
         "ask-me",
         "wait-what",
+        "should-i-know",
         "html",
         "show-me"
       ]
@@ -58,12 +59,9 @@
   },
   "retired": {
     "*": [
-      "adr",
-      "brainstorming",
       "eli5",
       "repo-eval",
-      "service-archive",
-      "work-archive"
+      "service-archive"
     ],
     "~/.gemini/skills": [
       "codebase-design",
