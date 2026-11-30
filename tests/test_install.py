@@ -1277,7 +1277,7 @@ class LockAndSourceTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
             result = self.run_install(
                 '--apply', '--project', '--source', str(clone), '--ref', head,
-                '--skill', 'ask-me', '--skill', 'eli5', '--skill', 'html',
+                '--skill', 'ask-me', '--skill', 'html',
                 '--skill', 'show-me', '--skill', 'wait-what', cwd=proj)
             self.assertEqual(result.returncode, 0, result.stderr)
             installed = [d for d in (proj / '.agents/skills').iterdir()
@@ -1295,11 +1295,11 @@ class LockAndSourceTests(unittest.TestCase):
             target = base / 'home/skills'
             result = self.run_install(
                 '--apply', '--source', str(clone), '--ref', head,
-                '--target', str(target), '--skill', 'html', '--skill', 'eli5',
+                '--target', str(target), '--skill', 'html', '--skill', 'show-me',
                 '--skill', 'wait-what',
                 '--skill', 'vendor/matt/skills/engineering/tdd')
             self.assertEqual(result.returncode, 0, result.stderr)
-            for name in ('html', 'eli5', 'wait-what', 'tdd'):
+            for name in ('html', 'show-me', 'wait-what', 'tdd'):
                 self.assertTrue((target / name / 'LICENSE').is_file(), name)
             self.assertIn('Matt Pocock',
                           (target / 'tdd/LICENSE').read_text())

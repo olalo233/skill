@@ -10,9 +10,9 @@ triggers:
 
 Turn a settled spec or discussed feature into the UX document a visual designer
 (or design agent) can build screens from. Structure and method distilled from
-`bmad-ux` in bmad-code-org/BMAD-METHOD (MIT license,
-vendor/bmad/skills/bmad-ux), reduced to the parts that run without the BMAD
-framework: no scripts, no registry, no memlog.
+`bmad-ux` and external-tool handoff patterns in `bmad-code-org/BMAD-METHOD`
+(MIT license), reduced to the parts that run without the BMAD framework: no
+scripts, no registry, no memlog.
 
 **Capture; do not decorate.** This skill specifies *how the product works*: the
 screens, the states, the words. It never specifies *how it looks*: color, type,
@@ -51,6 +51,13 @@ Write to `docs/ux/<slug>.md` (one file per feature or product; split into
 
 Mark anything unconfirmed `[ASSUMPTION: ...]`; an assumption in the spec is a
 question you owe grilling, not a decision.
+
+## External design tool handoff
+
+When collaborating with an external visual generator (e.g. Kimi, Figma, Stitch, v0):
+
+- **Outbound (spec → visual tool):** Hand over the settled journeys, required surfaces, state matrix, real copy, and explicit anti-patterns so the generator does not invent flows or omit edge states.
+- **Inbound (visual export → spec):** Visual exports routinely omit empty/loading/error states, permission gates, validation failures, responsive edge behavior, keyboard traversal, and real microcopy. Walk every imported screen to close those gaps in `docs/ux/<slug>.md` (and note visual token takeaways for downstream `DESIGN.md`). On any behavioral conflict between a visual mockup/export and `docs/ux/<slug>.md`, the UX spec wins.
 
 ## Boundaries
 

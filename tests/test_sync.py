@@ -225,5 +225,64 @@ class MergeTests(unittest.TestCase):
             subprocess.run(['git', '-C', str(root), '-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '-qm', 'fixture'], check=True)
             with self.assertRaises(ValueError): sync.snapshot(root, 'HEAD', 'skill')
 
+    def test_binary_file_clean_sync_and_conflict(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve(); remote = root / 'remote'; checkout = root / 'checkout'
+            subprocess.run(['git', 'init', '-q', '-b', 'main', str(remote)], check=True)
+            (remote / 'pkg/assets').mkdir(parents=True)
+            def commit(message):
+                subprocess.run(['git', '-C', str(remote), 'add', '.'], check=True)
+                subprocess.run(['git', '-C', str(remote), '-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '-qm', message], check=True)
+                return sync.git(remote, 'rev-parse', 'HEAD').decode().strip()
+            (remote / 'pkg/assets/logo.png').write_bytes(b'\x89PNG\r\n\x1a\nold')
+            (remote / 'pkg/LICENSE').write_text('MIT')
+            base = commit('base')
+            (remote / 'pkg/assets/logo.png').write_bytes(b'\x89PNG\r\n\x1a\nnew-v2')
+            head = commit('update-bin')
+
+            (checkout / 'vendor/pkg/assets').mkdir(parents=True)
+            (checkout / 'licenses').mkdir(parents=True)
+            (checkout / '.sync').mkdir(parents=True)
+            logo = checkout / 'vendor/pkg/assets/logo.png'
+            logo.write_bytes(b'\x89PNG\r\n\x1a\nold')
+            (checkout / 'licenses/pkg.txt').write_text('MIT')
+            manifest = {'sources': [{'repo': 'fixture/binpkg', 'ref': 'main', 'revision': base,
+                                     'paths': [{'source': 'pkg/LICENSE', 'destination': 'licenses/pkg.txt'}],
+                                     'vendor_paths': [{'source': 'pkg', 'destination': 'vendor/pkg'}]}]}
+            config = checkout / '.sync/upstreams.json'
+            config.write_text(json.dumps(manifest))
+            env = {'GIT_CONFIG_COUNT': '1',
+                   'GIT_CONFIG_KEY_0': 'url.' + remote.as_uri() + '.insteadOf',
+                   'GIT_CONFIG_VALUE_0': 'https://github.com/fixture/binpkg.git'}
+            with patch.dict(os.environ, env):
+                # Clean binary update succeeds
+                self.assertEqual(sync.sync(checkout, root / 'clean.json', root / 'cache'), 0)
+                self.assertEqual(logo.read_bytes(), b'\x89PNG\r\n\x1a\nnew-v2')
+                self.assertEqual(json.loads(config.read_text())['sources'][0]['revision'], head)
+
+                # Conflicting binary update blocks and produces safe summary in review diff
+                (remote / 'pkg/assets/logo.png').write_bytes(b'\x89PNG\r\n\x1a\nnew-v3')
+                head3 = commit('update-bin-3')
+                logo.write_bytes(b'\x89PNG\r\n\x1a\nlocal-edit')
+                self.assertEqual(sync.sync(checkout, root / 'conflict.json', root / 'cache'), 2)
+                report = json.loads((root / 'conflict.json').read_text())
+                self.assertEqual(report['sources'][0]['status'], 'blocked')
+                self.assertEqual(report['sources'][0]['conflicts'], ['vendor/pkg/assets/logo.png'])
+                self.assertIn('Binary file differs', report['sources'][0]['reviews'][0]['upstream_diff'])
+                self.assertEqual(logo.read_bytes(), b'\x89PNG\r\n\x1a\nlocal-edit')
+                self.assertEqual(json.loads(config.read_text())['sources'][0]['revision'], head)
+                self.assertNotEqual(head3, head)
+
+    def test_text_snapshot_normalizes_crlf_to_lf(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(['git', 'init', '-q', str(root)], check=True)
+            (root / 'skill').mkdir()
+            (root / 'skill/win.cmd').write_bytes(b'@echo off\r\necho hi\r\n')
+            subprocess.run(['git', '-C', str(root), 'add', '.'], check=True)
+            subprocess.run(['git', '-C', str(root), '-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '-qm', 'crlf'], check=True)
+            snap = sync.snapshot(root, 'HEAD', 'skill')
+            self.assertEqual(snap['win.cmd'][0], b'@echo off\necho hi\n')
+
 
 if __name__ == '__main__': unittest.main()

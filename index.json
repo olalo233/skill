@@ -17,13 +17,11 @@
       "depends": []
     },
     {
-      "name": "eli5",
-      "suite": "base",
-      "summary": "Explain a topic like I'm a 5 year old.",
-      "path": "skills/eli5/SKILL.md",
-      "depends": [
-        "html"
-      ]
+      "name": "diagram-design",
+      "suite": "design",
+      "summary": "Use when the diagram itself is the deliverable: a polished figure for a README, report, deck or review, beyond a quick Mermaid sketch.",
+      "path": "skills/diagram-design/SKILL.md",
+      "depends": []
     },
     {
       "name": "grill-me",
@@ -110,13 +108,6 @@
       "suite": "addy",
       "summary": "Guides stable API and interface design.",
       "path": "vendor/addy/skills/api-and-interface-design/SKILL.md",
-      "depends": []
-    },
-    {
-      "name": "bmad-ux",
-      "suite": "bmad",
-      "summary": "Capture the user''s UX vision in two documents: DESIGN.md for how the product looks and EXPERIENCE.md for how it behaves.",
-      "path": "vendor/bmad/skills/bmad-ux/SKILL.md",
       "depends": []
     },
     {
@@ -290,7 +281,7 @@
     {
       "name": "chief-of-staff",
       "suite": "matt",
-      "summary": "Pursue a long-running goal in a single session by co-ordinating subagents.",
+      "summary": "Delegate the work to fresh subagents and remember what it taught you in a dated wiki, so the next session picks up the thread.",
       "path": "vendor/matt/skills/in-progress/chief-of-staff/SKILL.md",
       "depends": []
     },
@@ -768,8 +759,15 @@
     {
       "name": "reflect",
       "suite": "pstack",
-      "summary": "Spawn three parallel review subagents over the active transcript, surface learnings, and route each to a concrete edit on an existing skill.",
+      "summary": "Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill.",
       "path": "vendor/pstack/skills/reflect/SKILL.md",
+      "depends": []
+    },
+    {
+      "name": "reframe",
+      "suite": "pstack",
+      "summary": "Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with",
+      "path": "vendor/pstack/skills/reframe/SKILL.md",
       "depends": []
     },
     {
@@ -796,7 +794,7 @@
     {
       "name": "statechart",
       "suite": "pstack",
-      "summary": "Check a TLA+ model of a system that moves between states, such as a product flow, a protocol, or a service, and draw it as a Mermaid statechart.",
+      "summary": "Check a TLA+ model or a Lean 4 proof and draw it as Mermaid.",
       "path": "vendor/pstack/skills/statechart/SKILL.md",
       "depends": []
     },

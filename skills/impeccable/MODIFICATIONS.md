@@ -1,6 +1,6 @@
 # Modifications to pbakaus/impeccable (derived copy)
 
-Upstream: pbakaus/impeccable @ b4bff1626c344067788c2679f048a20057c7cc5a (Apache-2.0).
+Upstream: pbakaus/impeccable @ 89dd7ea1627fa5a68fc528212293fa9e46ee8972 (Apache-2.0).
 Verbatim upstream, including this NOTICE set, is vendored at `vendor/impeccable/`;
 the upstream ledger lives at `vendor/impeccable/MODIFICATIONS.md`. This directory is
 the adapted copy installed by the `ui-kit` suite; local adaptations survive upstream

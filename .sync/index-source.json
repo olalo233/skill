@@ -6,7 +6,6 @@
       "skills": [
         "ask-me",
         "wait-what",
-        "eli5",
         "html",
         "show-me"
       ]
@@ -27,6 +26,7 @@
       "title": "Design suite (suites/design.json)",
       "skills": [
         "api-and-interface-design",
+        "diagram-design",
         "system-design",
         "ux-spec"
       ]
@@ -41,9 +41,6 @@
     }
   },
   "depends": {
-    "eli5": [
-      "html"
-    ],
     "show-me": [
       "html"
     ],
@@ -63,6 +60,7 @@
     "*": [
       "adr",
       "brainstorming",
+      "eli5",
       "repo-eval",
       "service-archive",
       "work-archive"
@@ -100,10 +98,6 @@
     "system-design": {
       "title": "proyecto26 system-design-skills (vendored at vendor/system-design)",
       "note": "Source material for the rewritten skills/system-design; the vendored copy keeps the full plugin for reference."
-    },
-    "bmad": {
-      "title": "BMAD-METHOD (vendored subset at vendor/bmad)",
-      "note": "Only bmad-ux is vendored, as the template source for skills/ux-spec; the BMAD framework itself is not installed."
     }
   }
 }

@@ -9,7 +9,6 @@ present as sibling directories; they do not need to be read.
 | Skill | Summary | Path | Depends |
 | --- | --- | --- | --- |
 | `ask-me` | Use when the user asks which skill fits a task, or invokes /ask-me to pick and load a skill from this repository's index. | `skills/ask-me/SKILL.md` |  |
-| `eli5` | Explain a topic like I'm a 5 year old. | `skills/eli5/SKILL.md` | html |
 | `html` | Use when the user asks for a visual explanatory document in HTML about a concept, mechanism, or research finding. | `skills/html/SKILL.md` |  |
 | `show-me` | Use when the user asks to see or understand the current topic visually, with concise diagrams, code-shape sketches, and focused HTML artifacts. | `skills/show-me/SKILL.md` | html |
 | `wait-what` | On explicit request, explain an unclear message again in clear Chinese or English without changing the task. | `skills/wait-what/SKILL.md` |  |
@@ -31,6 +30,7 @@ present as sibling directories; they do not need to be read.
 | Skill | Summary | Path | Depends |
 | --- | --- | --- | --- |
 | `api-and-interface-design` | Guides stable API and interface design. | `skills/api-and-interface-design/SKILL.md` |  |
+| `diagram-design` | Use when the diagram itself is the deliverable: a polished figure for a README, report, deck or review, beyond a quick Mermaid sketch. | `skills/diagram-design/SKILL.md` |  |
 | `system-design` | Design a system from a vague brief to a justified architecture: clarify requirements, estimate scale, lay out components with a C4 Mermaid diagram, weigh trade- | `skills/system-design/SKILL.md` | domain-modeling, grilling |
 | `ux-spec` | Write a UX specification — user journeys, page inventory, state matrix, interaction and copy details — into docs/ux/. | `skills/ux-spec/SKILL.md` | domain-modeling, grilling |
 
@@ -49,14 +49,6 @@ Only api-and-interface-design is vendored; the adapted copy in skills/ inlines i
 | Skill | Summary | Path | Depends |
 | --- | --- | --- | --- |
 | `api-and-interface-design` | Guides stable API and interface design. | `vendor/addy/skills/api-and-interface-design/SKILL.md` |  |
-
-## BMAD-METHOD (vendored subset at vendor/bmad)
-
-Only bmad-ux is vendored, as the template source for skills/ux-spec; the BMAD framework itself is not installed.
-
-| Skill | Summary | Path | Depends |
-| --- | --- | --- | --- |
-| `bmad-ux` | Capture the user''s UX vision in two documents: DESIGN.md for how the product looks and EXPERIENCE.md for how it behaves. | `vendor/bmad/skills/bmad-ux/SKILL.md` |  |
 
 ## Impeccable (pbakaus/impeccable, vendored at vendor/impeccable)
 
@@ -93,7 +85,7 @@ Heavier workflow suite; load on demand. matt-flow is the fork's flow map. Bucket
 | `triage` | Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs. | `vendor/matt/skills/engineering/triage/SKILL.md` |  |
 | `wayfinder` | Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until | `vendor/matt/skills/engineering/wayfinder/SKILL.md` |  |
 | `wizard` | Generate an interactive bash wizard that walks a human through steps only they can perform. | `vendor/matt/skills/engineering/wizard/SKILL.md` |  |
-| `chief-of-staff` | Pursue a long-running goal in a single session by co-ordinating subagents. | `vendor/matt/skills/in-progress/chief-of-staff/SKILL.md` |  |
+| `chief-of-staff` | Delegate the work to fresh subagents and remember what it taught you in a dated wiki, so the next session picks up the thread. | `vendor/matt/skills/in-progress/chief-of-staff/SKILL.md` |  |
 | `claude-handoff` | Hand the current conversation off to a fresh background agent that picks up the work immediately. | `vendor/matt/skills/in-progress/claude-handoff/SKILL.md` |  |
 | `loop-me` | Grill me about specs for the workflows I want to build, within this workspace. | `vendor/matt/skills/in-progress/loop-me/SKILL.md` |  |
 | `setup-ts-deep-modules` | Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-p | `vendor/matt/skills/in-progress/setup-ts-deep-modules/SKILL.md` |  |
@@ -168,11 +160,12 @@ Vendored as one whole plugin (subagents, sibling paths, automations). On Cursor 
 | `principle-test-behavior-not-implementation` | Apply when you write, change, or keep a test. | `vendor/pstack/skills/principle-test-behavior-not-implementation/SKILL.md` |  |
 | `principle-type-system-discipline` | Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. | `vendor/pstack/skills/principle-type-system-discipline/SKILL.md` |  |
 | `recall` | Reconstruct your recent working context from your own chat history, live state, and the shared record (user reports, prior fixes, incidents), then hand back a t | `vendor/pstack/skills/recall/SKILL.md` |  |
-| `reflect` | Spawn three parallel review subagents over the active transcript, surface learnings, and route each to a concrete edit on an existing skill. | `vendor/pstack/skills/reflect/SKILL.md` |  |
+| `reflect` | Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill. | `vendor/pstack/skills/reflect/SKILL.md` |  |
+| `reframe` | Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with | `vendor/pstack/skills/reframe/SKILL.md` |  |
 | `setup-pstack` | Configure which models pstack uses per role and at what reasoning budget. | `vendor/pstack/skills/setup-pstack/SKILL.md` |  |
 | `sharpen` | Make a task deeper, not bigger, then rewrite the prompt. | `vendor/pstack/skills/sharpen/SKILL.md` |  |
 | `show-me-your-work` | Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, result). | `vendor/pstack/skills/show-me-your-work/SKILL.md` |  |
-| `statechart` | Check a TLA+ model of a system that moves between states, such as a product flow, a protocol, or a service, and draw it as a Mermaid statechart. | `vendor/pstack/skills/statechart/SKILL.md` |  |
+| `statechart` | Check a TLA+ model or a Lean 4 proof and draw it as Mermaid. | `vendor/pstack/skills/statechart/SKILL.md` |  |
 | `swarm` | Fan out N parallel workers, drain them, and return one report. | `vendor/pstack/skills/swarm/SKILL.md` |  |
 | `tdd` | Use only when the user explicitly asks for TDD, a failing test, or a regression test, OR when the bug has an obvious cheap local test target. | `vendor/pstack/skills/tdd/SKILL.md` |  |
 | `teach` | Explain a body of work plainly so a person actually understands it. | `vendor/pstack/skills/teach/SKILL.md` |  |
