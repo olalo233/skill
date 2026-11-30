@@ -91,6 +91,12 @@ Only the narrow review skill is bundled. The always-on Ponytail skill is not inc
 - Synced verbatim to `skills/ui-sdk/` (`paths` in `.sync/upstreams.json`), keeping upstream's `SKILL.md` and `references/` unchanged.
 - License: Apache-2.0, preserved in `licenses/vercel-ui-Apache-2.0.txt` and `skills/ui-sdk/LICENSE`.
 
+### Cathryn Lavery Diagram Design
+
+- Repository: `cathrynlavery/diagram-design`; upstream path `skills/diagram-design`.
+- Synced verbatim to `skills/diagram-design/` (`paths` in `.sync/upstreams.json`), keeping upstream's `SKILL.md`, `references/`, `scripts/`, `assets/`, and default model-invocable policy unchanged. Included in `design` suite (`suites/design.json`).
+- License: MIT, preserved in `licenses/cathrynlavery-diagram-design-MIT.txt` and `skills/diagram-design/LICENSE`.
+
 ## Base suite and invocation policy
 
 - `skills/ask-me/` is a local skill: index router that recommends, then waits. User-invoked only.

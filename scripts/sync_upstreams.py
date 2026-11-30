@@ -22,6 +22,18 @@ def safe_path(value):
     return p
 
 
+def is_binary(data):
+    if data is None:
+        return False
+    if b'\0' in data:
+        return True
+    try:
+        data.decode('utf-8')
+        return False
+    except UnicodeDecodeError:
+        return True
+
+
 def snapshot(repo, revision, source):
     safe_path(source)
     entries = git(repo, 'ls-tree', '-r', '-z', revision, '--', source).split(b'\0')
@@ -36,9 +48,6 @@ def snapshot(repo, revision, source):
         if relative:
             safe_path(relative)
         content = git(repo, 'cat-file', 'blob', blob)
-        if b'\0' in content:
-            raise ValueError(f'Binary upstream file requires review: {path}')
-        content.decode('utf-8')
         files[relative] = (content, mode)
     if not files:
         raise ValueError(f'Upstream path missing at {revision}: {source}')
@@ -53,7 +62,7 @@ def merge_file(ours, base, theirs):
         return theirs, False
     if ours is None or base is None or theirs is None:
         return None, True
-    if b'\0' in ours + base + theirs:
+    if is_binary(ours) or is_binary(base) or is_binary(theirs):
         return None, True
     with tempfile.TemporaryDirectory() as tmp:
         paths = [Path(tmp) / name for name in ('ours', 'base', 'theirs')]
@@ -142,15 +151,26 @@ def review_diff(root, old, new, destination, paths):
         path = str(PurePosixPath(destination) / relative) if relative else destination
         if path not in paths:
             continue
-        base = old.get(relative, (b'', None))[0].decode('utf-8')
-        theirs = new.get(relative, (b'', None))[0].decode('utf-8')
+        base_bytes = old.get(relative, (b'', None))[0]
+        their_bytes = new.get(relative, (b'', None))[0]
         local = root / path
-        ours = local.read_text(encoding='utf-8', errors='replace') if local.is_file() else ''
-        def diff(text, label):
-            return ''.join(difflib.unified_diff(base.splitlines(True), text.splitlines(True),
-                                               fromfile='base/' + path, tofile=label + '/' + path))
-        reviews.append({'path': path, 'upstream_diff': diff(theirs, 'upstream'),
-                        'local_diff': diff(ours, 'local'),
+        our_bytes = local.read_bytes() if local.is_file() else b''
+        if is_binary(base_bytes) or is_binary(their_bytes):
+            upstream_diff = (f'Binary file differs (base: {len(base_bytes)} bytes, '
+                             f'upstream: {len(their_bytes)} bytes)\n')
+            local_diff = (f'Binary file differs (base: {len(base_bytes)} bytes, '
+                          f'local: {len(our_bytes)} bytes)\n')
+        else:
+            base = base_bytes.decode('utf-8')
+            theirs = their_bytes.decode('utf-8')
+            ours = our_bytes.decode('utf-8', errors='replace')
+            def diff(text, label):
+                return ''.join(difflib.unified_diff(base.splitlines(True), text.splitlines(True),
+                                                   fromfile='base/' + path, tofile=label + '/' + path))
+            upstream_diff = diff(theirs, 'upstream')
+            local_diff = diff(ours, 'local')
+        reviews.append({'path': path, 'upstream_diff': upstream_diff,
+                        'local_diff': local_diff,
                         'modes': {'base': old.get(relative, (None, None))[1],
                                   'upstream': new.get(relative, (None, None))[1]}})
     return reviews

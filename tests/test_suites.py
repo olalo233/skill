@@ -129,11 +129,11 @@ class MattDevTests(SuiteMemberTests):
 
 
 class DesignSuiteTests(SuiteMemberTests):
-    def test_includes_matt_plan_and_adds_three(self):
+    def test_includes_matt_plan_and_adds_design_members(self):
         self.assertIn('matt-plan', DESIGN_SUITE.get('includes', []))
         own = {m['name'] for m in DESIGN_SUITE['members']}
         self.assertEqual(own, {'ux-spec', 'system-design',
-                               'api-and-interface-design'})
+                               'api-and-interface-design', 'diagram-design'})
         self.assertEqual({m['name'] for m in DESIGN},
                          MATT_PLAN_MEMBERS | own)
 

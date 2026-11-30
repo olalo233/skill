@@ -23,7 +23,7 @@
     },
     {
       "repo": "anthropics/claude-plugins-community",
-      "revision": "163301d1904c0a994539f5226ce0fcd65b8652bf",
+      "revision": "24479d5a1fb7a1c4f068a6d3b74d0c0fbc1acfda",
       "paths": [
         {
           "source": "eli5/skills/eli5",
@@ -53,7 +53,7 @@
     },
     {
       "repo": "mattpocock/skills",
-      "revision": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+      "revision": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
       "paths": [
         {
           "source": "skills/productivity/grill-me",
@@ -86,7 +86,7 @@
     },
     {
       "repo": "cursor/plugins",
-      "revision": "2eaf46574b25cdf7ef8c849837099b866b7438ce",
+      "revision": "4d5593ed7f5d978ab643800443aad3d8c131d289",
       "paths": [
         {
           "source": "pstack/LICENSE",
@@ -104,7 +104,7 @@
     },
     {
       "repo": "DietrichGebert/ponytail",
-      "revision": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
+      "revision": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
       "paths": [
         {
           "source": "skills/ponytail-review",
@@ -150,7 +150,7 @@
     },
     {
       "repo": "addyosmani/agent-skills",
-      "revision": "301b02b12bff98e4688e6984af6556802322bbde",
+      "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
       "license": "MIT",
       "paths": [
         {
@@ -249,7 +249,7 @@
     },
     {
       "repo": "GoogleChrome/modern-web-guidance",
-      "revision": "4dd968349e54ca45a05dd5c818fb035c9054b022",
+      "revision": "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f",
       "license": "Apache-2.0 AND CC-BY-4.0",
       "paths": [
         {
@@ -265,7 +265,7 @@
     },
     {
       "repo": "vercel-labs/ui",
-      "revision": "e41fcbaef36c91489bb938896e0b9fa93106f51f",
+      "revision": "0f7dffc83106b02388e044d6247eb25b9f6c744b",
       "license": "Apache-2.0",
       "paths": [
         {
@@ -275,6 +275,22 @@
         {
           "source": "LICENSE",
           "destination": "licenses/vercel-ui-Apache-2.0.txt"
+        }
+      ],
+      "ref": "main"
+    },
+    {
+      "repo": "cathrynlavery/diagram-design",
+      "revision": "795eec47fd376e5dda0b9e056a49520060cd2f13",
+      "license": "MIT",
+      "paths": [
+        {
+          "source": "skills/diagram-design",
+          "destination": "skills/diagram-design"
+        },
+        {
+          "source": "LICENSE",
+          "destination": "licenses/cathrynlavery-diagram-design-MIT.txt"
         }
       ],
       "ref": "main"
