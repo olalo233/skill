@@ -48,6 +48,8 @@ def snapshot(repo, revision, source):
         if relative:
             safe_path(relative)
         content = git(repo, 'cat-file', 'blob', blob)
+        if not is_binary(content):
+            content = content.replace(b'\r\n', b'\n')
         files[relative] = (content, mode)
     if not files:
         raise ValueError(f'Upstream path missing at {revision}: {source}')

@@ -101,10 +101,6 @@
     "system-design": {
       "title": "proyecto26 system-design-skills (vendored at vendor/system-design)",
       "note": "Source material for the rewritten skills/system-design; the vendored copy keeps the full plugin for reference."
-    },
-    "bmad": {
-      "title": "BMAD-METHOD (vendored subset at vendor/bmad)",
-      "note": "Only bmad-ux is vendored, as the template source for skills/ux-spec; the BMAD framework itself is not installed."
     }
   }
 }

@@ -2,25 +2,11 @@
   "version": 1,
   "local_skills": [
     "ask-me",
+    "html",
     "system-design",
     "ux-spec"
   ],
   "sources": [
-    {
-      "repo": "mathbullet/skills",
-      "revision": "3b039715d24b401eb3495dd4154ce9b6f39b3c68",
-      "paths": [
-        {
-          "source": "plugins/html/skills/html",
-          "destination": "skills/html"
-        },
-        {
-          "source": "LICENSE",
-          "destination": "licenses/mathbullet-skills-MIT.txt"
-        }
-      ],
-      "ref": "main"
-    },
     {
       "repo": "anthropics/claude-plugins-community",
       "revision": "24479d5a1fb7a1c4f068a6d3b74d0c0fbc1acfda",
@@ -119,7 +105,7 @@
     },
     {
       "repo": "pbakaus/impeccable",
-      "revision": "b4bff1626c344067788c2679f048a20057c7cc5a",
+      "revision": "89dd7ea1627fa5a68fc528212293fa9e46ee8972",
       "license": "Apache-2.0",
       "paths": [
         {
@@ -216,34 +202,6 @@
       "derived_paths": [
         {
           "destination": "skills/system-design"
-        }
-      ]
-    },
-    {
-      "repo": "bmad-code-org/BMAD-METHOD",
-      "revision": "a867e1604b365d48ea03cbd109da1066ba0c84bc",
-      "license": "MIT",
-      "paths": [
-        {
-          "source": "LICENSE",
-          "destination": "licenses/bmad-method-MIT.txt"
-        }
-      ],
-      "vendor_paths": [
-        {
-          "source": "skills/bmad-ux",
-          "destination": "vendor/bmad/skills/bmad-ux"
-        },
-        {
-          "source": "LICENSE",
-          "destination": "vendor/bmad/LICENSE"
-        }
-      ],
-      "vendor_seeded": true,
-      "ref": "main",
-      "derived_paths": [
-        {
-          "destination": "skills/ux-spec"
         }
       ]
     },

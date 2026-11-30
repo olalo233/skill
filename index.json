@@ -120,13 +120,6 @@
       "depends": []
     },
     {
-      "name": "bmad-ux",
-      "suite": "bmad",
-      "summary": "Capture the user''s UX vision in two documents: DESIGN.md for how the product looks and EXPERIENCE.md for how it behaves.",
-      "path": "vendor/bmad/skills/bmad-ux/SKILL.md",
-      "depends": []
-    },
-    {
       "name": "impeccable",
       "suite": "impeccable",
       "summary": "Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, lan",

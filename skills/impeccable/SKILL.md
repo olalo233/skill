@@ -2,7 +2,7 @@
 name: impeccable
 description: "Design, critique, audit, and polish frontend interfaces: websites, product UI, components, forms, onboarding, empty states, iOS/Android screens. Covers hierarchy, typography, color, motion, UX copy, accessibility, and documenting design systems (DESIGN.md, tokens). Not for backend-only tasks."
 metadata:
-  version: 4.8.2
+  version: 4.12.0
 disable-model-invocation: true
 triggers:
   - user
@@ -54,6 +54,7 @@ Choose the mode from the requested surface, not the product, and persist it only
 | `extract [target]` | Build | Pull reusable tokens and components into design system | [reference/extract.md](reference/extract.md) |
 | `critique [target]` | Evaluate | UX design review with heuristic scoring; when a Kimi design export exists, it is ground truth and the surface is compared against it item by item | [reference/critique.md](reference/critique.md) |
 | `audit [target]` | Evaluate | Technical quality checks (a11y, perf, responsive) | [reference/audit.md](reference/audit.md) · native: [reference/audit.native.md](reference/audit.native.md) |
+| `foundations [id]` | Evaluate | Product foundations checklist (offline file checks) | [reference/foundations.md](reference/foundations.md) |
 | `polish [target]` | Refine | Final quality pass before shipping | [reference/polish.md](reference/polish.md) |
 | `bolder [target]` | Refine | Amplify safe or bland designs | [reference/bolder.md](reference/bolder.md) |
 | `quieter [target]` | Refine | Tone down aggressive or overstimulating designs | [reference/quieter.md](reference/quieter.md) |

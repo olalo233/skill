@@ -51,14 +51,6 @@ Only api-and-interface-design is vendored; the adapted copy in skills/ inlines i
 | --- | --- | --- | --- |
 | `api-and-interface-design` | Guides stable API and interface design. | `vendor/addy/skills/api-and-interface-design/SKILL.md` |  |
 
-## BMAD-METHOD (vendored subset at vendor/bmad)
-
-Only bmad-ux is vendored, as the template source for skills/ux-spec; the BMAD framework itself is not installed.
-
-| Skill | Summary | Path | Depends |
-| --- | --- | --- | --- |
-| `bmad-ux` | Capture the user''s UX vision in two documents: DESIGN.md for how the product looks and EXPERIENCE.md for how it behaves. | `vendor/bmad/skills/bmad-ux/SKILL.md` |  |
-
 ## Impeccable (pbakaus/impeccable, vendored at vendor/impeccable)
 
 Apache-2.0, verbatim upstream incl. NOTICE.md; the adapted copy installed by ui-kit lives at skills/impeccable (see vendor/impeccable/MODIFICATIONS.md).

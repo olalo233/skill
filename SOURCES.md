@@ -76,8 +76,9 @@ Only the narrow review skill is bundled. The always-on Ponytail skill is not inc
 
 ### BMAD-METHOD
 
-- Repository: `bmad-code-org/BMAD-METHOD`; only `skills/bmad-ux` is vendored at `vendor/bmad/` as the template source for `skills/ux-spec` (a local skill credited MIT inside the file). The BMAD framework itself is not installed.
-- License: MIT, preserved in `licenses/bmad-method-MIT.txt` and `vendor/bmad/LICENSE`.
+- Origin reference: `bmad-code-org/BMAD-METHOD` (`skills/bmad-ux` at `a867e1604b365d48ea03cbd109da1066ba0c84bc` and external-tool handoff ideas from `skills/method/bmad-agent-ux-designer` at `2d4b685ca8aa79c9d660beddca9f018d74ebe9c7`).
+- Status: **decoupled (`local_skills`)** — no longer tracked for upstream auto-sync, and `vendor/bmad/` has been removed since upstream migrated `bmad-ux` into a framework-bound agent (`_bmad/scripts/`). `skills/ux-spec` is maintained locally.
+- License: MIT, preserved in `licenses/bmad-method-MIT.txt` and `skills/ux-spec/LICENSE`.
 
 ### Google Chrome Modern Web Guidance
 
@@ -131,10 +132,10 @@ Review upstream diffs, preserve licenses, record local changes, and test a real 
 
 ### mathbullet HTML
 
-- Repository: `mathbullet/skills`; path: `plugins/html/skills/html/`.
-- Baseline: `.sync/upstreams.json` (a reviewed reference snapshot, not a claim of identical content).
+- Origin reference: `mathbullet/skills`; path: `plugins/html/skills/html/` (last reviewed at `3b039715d24b401eb3495dd4154ce9b6f39b3c68`).
+- Status: **decoupled (`local_skills`)** — no longer tracked for upstream auto-sync. Retained as a locally maintained skill with original MIT attribution.
 - Local changes: English instructions with Chinese reading examples, system-following light/dark assets, redesigned typography/components, optional Canvas theme bridge, and portable asset reuse.
-- License: MIT, preserved in `licenses/mathbullet-skills-MIT.txt`.
+- License: MIT, preserved in `licenses/mathbullet-skills-MIT.txt` and `skills/html/LICENSE`.
 - The optional PDF helper currently targets macOS Chrome; ordinary HTML is browser-based and has no build requirement.
 
 ### Anthropic community ELI5

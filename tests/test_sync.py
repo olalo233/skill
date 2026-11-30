@@ -273,5 +273,16 @@ class MergeTests(unittest.TestCase):
                 self.assertEqual(json.loads(config.read_text())['sources'][0]['revision'], head)
                 self.assertNotEqual(head3, head)
 
+    def test_text_snapshot_normalizes_crlf_to_lf(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(['git', 'init', '-q', str(root)], check=True)
+            (root / 'skill').mkdir()
+            (root / 'skill/win.cmd').write_bytes(b'@echo off\r\necho hi\r\n')
+            subprocess.run(['git', '-C', str(root), 'add', '.'], check=True)
+            subprocess.run(['git', '-C', str(root), '-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '-qm', 'crlf'], check=True)
+            snap = sync.snapshot(root, 'HEAD', 'skill')
+            self.assertEqual(snap['win.cmd'][0], b'@echo off\necho hi\n')
+
 
 if __name__ == '__main__': unittest.main()
