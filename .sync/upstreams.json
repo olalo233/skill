@@ -24,7 +24,7 @@
     },
     {
       "repo": "mattpocock/skills",
-      "revision": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "revision": "9d775f407fb793553675fbe2c12749c89263825d",
       "paths": [
         {
           "source": "skills/productivity/grill-me",
@@ -57,7 +57,7 @@
     },
     {
       "repo": "cursor/plugins",
-      "revision": "4d5593ed7f5d978ab643800443aad3d8c131d289",
+      "revision": "837719080ab799afe01f1ed142f0feb64a6302bf",
       "paths": [
         {
           "source": "pstack/LICENSE",
@@ -208,7 +208,7 @@
     },
     {
       "repo": "vercel-labs/ui",
-      "revision": "0f7dffc83106b02388e044d6247eb25b9f6c744b",
+      "revision": "87353eeb3382ca7bc7fcaa1bcbd331b38a72c6cf",
       "license": "Apache-2.0",
       "paths": [
         {
