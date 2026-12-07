@@ -25,7 +25,7 @@
     },
     {
       "repo": "mattpocock/skills",
-      "revision": "9d775f407fb793553675fbe2c12749c89263825d",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
       "paths": [
         {
           "source": "skills/productivity/grill-me",
@@ -58,7 +58,7 @@
     },
     {
       "repo": "cursor/plugins",
-      "revision": "837719080ab799afe01f1ed142f0feb64a6302bf",
+      "revision": "dc596cc050ee187d0a3d67360e764e4c8238f543",
       "paths": [
         {
           "source": "pstack/LICENSE",
@@ -122,7 +122,7 @@
     },
     {
       "repo": "addyosmani/agent-skills",
-      "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "revision": "57d90c8b288b6d87787e6451f24af6e095ef4488",
       "license": "MIT",
       "paths": [
         {
@@ -193,7 +193,7 @@
     },
     {
       "repo": "GoogleChrome/modern-web-guidance",
-      "revision": "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f",
+      "revision": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
       "license": "Apache-2.0 AND CC-BY-4.0",
       "paths": [
         {
@@ -209,7 +209,7 @@
     },
     {
       "repo": "vercel-labs/ui",
-      "revision": "87353eeb3382ca7bc7fcaa1bcbd331b38a72c6cf",
+      "revision": "7c65998607d76b2429c82a4d68fdd98338c55275",
       "license": "Apache-2.0",
       "paths": [
         {
