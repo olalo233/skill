@@ -307,6 +307,13 @@
       "depends": []
     },
     {
+      "name": "perfect-docs",
+      "suite": "matt",
+      "summary": "The target state for a library's documentation site: quick starts, Learn, Guides and Reference, one home per fact, concepts taught in learning-graph order, ever",
+      "path": "vendor/matt/skills/in-progress/perfect-docs/SKILL.md",
+      "depends": []
+    },
+    {
       "name": "setup-ts-deep-modules",
       "suite": "matt",
       "summary": "Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-p",
@@ -575,6 +582,13 @@
       "depends": []
     },
     {
+      "name": "no-prose",
+      "suite": "pstack",
+      "summary": "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation.",
+      "path": "vendor/pstack/skills/no-prose/SKILL.md",
+      "depends": []
+    },
+    {
       "name": "poteto-help",
       "suite": "pstack",
       "summary": "Guides users through pstack setup, /poteto-mode, and picking the skill, playbook, or principle for a task.",
@@ -801,7 +815,7 @@
     {
       "name": "statechart",
       "suite": "pstack",
-      "summary": "Check a TLA+ model or a Lean 4 proof and draw it as Mermaid.",
+      "summary": "Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid.",
       "path": "vendor/pstack/skills/statechart/SKILL.md",
       "depends": []
     },
