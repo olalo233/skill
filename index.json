@@ -307,6 +307,13 @@
       "depends": []
     },
     {
+      "name": "perfect-docs",
+      "suite": "matt",
+      "summary": "The target state for a library's documentation site: quick starts, Learn, Guides and Reference, one home per fact, concepts taught in learning-graph order, ever",
+      "path": "vendor/matt/skills/in-progress/perfect-docs/SKILL.md",
+      "depends": []
+    },
+    {
       "name": "setup-ts-deep-modules",
       "suite": "matt",
       "summary": "Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-p",
@@ -360,13 +367,6 @@
       "suite": "matt",
       "summary": "Create exercise directory structures with sections, problems, solutions, and explainers that pass linting.",
       "path": "vendor/matt/skills/misc/scaffold-exercises/SKILL.md",
-      "depends": []
-    },
-    {
-      "name": "setup-pre-commit",
-      "suite": "matt",
-      "summary": "Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo.",
-      "path": "vendor/matt/skills/misc/setup-pre-commit/SKILL.md",
       "depends": []
     },
     {
@@ -572,6 +572,13 @@
       "suite": "pstack",
       "summary": "Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints.",
       "path": "vendor/pstack/skills/no-comments/SKILL.md",
+      "depends": []
+    },
+    {
+      "name": "no-prose",
+      "suite": "pstack",
+      "summary": "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation.",
+      "path": "vendor/pstack/skills/no-prose/SKILL.md",
       "depends": []
     },
     {
@@ -801,7 +808,7 @@
     {
       "name": "statechart",
       "suite": "pstack",
-      "summary": "Check a TLA+ model or a Lean 4 proof and draw it as Mermaid.",
+      "summary": "Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid.",
       "path": "vendor/pstack/skills/statechart/SKILL.md",
       "depends": []
     },
