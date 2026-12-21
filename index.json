@@ -89,7 +89,7 @@
     {
       "name": "ui-sdk",
       "suite": "ui-kit",
-      "summary": "Builds interfaces with ui-sdk in React, Vue, Svelte, Solid or web components.",
+      "summary": "Builds interfaces with ui-sdk in React, Vue, Svelte, Solid, web components or Angular.",
       "path": "skills/ui-sdk/SKILL.md",
       "depends": []
     },
@@ -286,13 +286,6 @@
       "depends": []
     },
     {
-      "name": "chief-of-staff",
-      "suite": "matt",
-      "summary": "Delegate the work to fresh subagents and remember what it taught you in a dated wiki, so the next session picks up the thread.",
-      "path": "vendor/matt/skills/in-progress/chief-of-staff/SKILL.md",
-      "depends": []
-    },
-    {
       "name": "claude-handoff",
       "suite": "matt",
       "summary": "Hand the current conversation off to a fresh background agent that picks up the work immediately.",
@@ -300,10 +293,24 @@
       "depends": []
     },
     {
+      "name": "ea",
+      "suite": "matt",
+      "summary": "Your executive assistant: hand it anything, it remembers what it learns, and you never manage its context.",
+      "path": "vendor/matt/skills/in-progress/ea/SKILL.md",
+      "depends": []
+    },
+    {
       "name": "loop-me",
       "suite": "matt",
       "summary": "Grill me about specs for the workflows I want to build, within this workspace.",
       "path": "vendor/matt/skills/in-progress/loop-me/SKILL.md",
+      "depends": []
+    },
+    {
+      "name": "perfect-docs",
+      "suite": "matt",
+      "summary": "The target state for a library's documentation site: quick starts, Learn, Guides and Reference, one home per fact, concepts taught in learning-graph order, ever",
+      "path": "vendor/matt/skills/in-progress/perfect-docs/SKILL.md",
       "depends": []
     },
     {
@@ -360,13 +367,6 @@
       "suite": "matt",
       "summary": "Create exercise directory structures with sections, problems, solutions, and explainers that pass linting.",
       "path": "vendor/matt/skills/misc/scaffold-exercises/SKILL.md",
-      "depends": []
-    },
-    {
-      "name": "setup-pre-commit",
-      "suite": "matt",
-      "summary": "Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo.",
-      "path": "vendor/matt/skills/misc/setup-pre-commit/SKILL.md",
       "depends": []
     },
     {
@@ -572,6 +572,13 @@
       "suite": "pstack",
       "summary": "Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints.",
       "path": "vendor/pstack/skills/no-comments/SKILL.md",
+      "depends": []
+    },
+    {
+      "name": "no-prose",
+      "suite": "pstack",
+      "summary": "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation.",
+      "path": "vendor/pstack/skills/no-prose/SKILL.md",
       "depends": []
     },
     {
@@ -801,7 +808,7 @@
     {
       "name": "statechart",
       "suite": "pstack",
-      "summary": "Check a TLA+ model or a Lean 4 proof and draw it as Mermaid.",
+      "summary": "Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid.",
       "path": "vendor/pstack/skills/statechart/SKILL.md",
       "depends": []
     },

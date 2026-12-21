@@ -41,7 +41,7 @@ present as sibling directories; they do not need to be read.
 | --- | --- | --- | --- |
 | `impeccable` | Design, critique, audit, and polish frontend interfaces: websites, product UI, components, forms, onboarding, empty states, iOS/Android screens. | `skills/impeccable/SKILL.md` |  |
 | `modern-web-guidance` | Search tool for modern web development best practices. | `skills/modern-web-guidance/SKILL.md` |  |
-| `ui-sdk` | Builds interfaces with ui-sdk in React, Vue, Svelte, Solid or web components. | `skills/ui-sdk/SKILL.md` |  |
+| `ui-sdk` | Builds interfaces with ui-sdk in React, Vue, Svelte, Solid, web components or Angular. | `skills/ui-sdk/SKILL.md` |  |
 
 ## Addy Osmani agent-skills (vendored subset at vendor/addy)
 
@@ -86,9 +86,10 @@ Heavier workflow suite; load on demand. matt-flow is the fork's flow map. Bucket
 | `triage` | Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs. | `vendor/matt/skills/engineering/triage/SKILL.md` |  |
 | `wayfinder` | Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until | `vendor/matt/skills/engineering/wayfinder/SKILL.md` |  |
 | `wizard` | Generate an interactive bash wizard that walks a human through steps only they can perform. | `vendor/matt/skills/engineering/wizard/SKILL.md` |  |
-| `chief-of-staff` | Delegate the work to fresh subagents and remember what it taught you in a dated wiki, so the next session picks up the thread. | `vendor/matt/skills/in-progress/chief-of-staff/SKILL.md` |  |
 | `claude-handoff` | Hand the current conversation off to a fresh background agent that picks up the work immediately. | `vendor/matt/skills/in-progress/claude-handoff/SKILL.md` |  |
+| `ea` | Your executive assistant: hand it anything, it remembers what it learns, and you never manage its context. | `vendor/matt/skills/in-progress/ea/SKILL.md` |  |
 | `loop-me` | Grill me about specs for the workflows I want to build, within this workspace. | `vendor/matt/skills/in-progress/loop-me/SKILL.md` |  |
+| `perfect-docs` | The target state for a library's documentation site: quick starts, Learn, Guides and Reference, one home per fact, concepts taught in learning-graph order, ever | `vendor/matt/skills/in-progress/perfect-docs/SKILL.md` |  |
 | `setup-ts-deep-modules` | Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-p | `vendor/matt/skills/in-progress/setup-ts-deep-modules/SKILL.md` |  |
 | `software-factory` | Shared language for designing a software factory: the tasks it runs and the services it plugs into. | `vendor/matt/skills/in-progress/software-factory/SKILL.md` |  |
 | `writing-beats` | Writing, exploit; assemble raw material into a journey of beats, grounding each term before a beat leans on it. | `vendor/matt/skills/in-progress/writing-beats/SKILL.md` |  |
@@ -97,7 +98,6 @@ Heavier workflow suite; load on demand. matt-flow is the fork's flow map. Bucket
 | `git-guardrails-claude-code` | Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. | `vendor/matt/skills/misc/git-guardrails-claude-code/SKILL.md` |  |
 | `migrate-to-shoehorn` | Migrate test files from `as` type assertions to @total-typescript/shoehorn. | `vendor/matt/skills/misc/migrate-to-shoehorn/SKILL.md` |  |
 | `scaffold-exercises` | Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. | `vendor/matt/skills/misc/scaffold-exercises/SKILL.md` |  |
-| `setup-pre-commit` | Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. | `vendor/matt/skills/misc/setup-pre-commit/SKILL.md` |  |
 | `grill-me` | A relentless interview to sharpen a plan or design. | `vendor/matt/skills/productivity/grill-me/SKILL.md` | grilling |
 | `grilling` | Grill the user relentlessly about a plan, decision, or idea. | `vendor/matt/skills/productivity/grilling/SKILL.md` |  |
 | `handoff` | Compact the current conversation into a handoff document for another agent to pick up. | `vendor/matt/skills/productivity/handoff/SKILL.md` |  |
@@ -134,6 +134,7 @@ Vendored as one whole plugin (subagents, sibling paths, automations). On Cursor 
 | `maintain-verification-skill` | Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per feature, one live session driving every feature, at  | `vendor/pstack/skills/maintain-verification-skill/SKILL.md` |  |
 | `make-bot-ui` | Use when building a custom UI (page, dashboard, buttons) that should wake a Grok Bot over a webhook, when the user must provide a webhook sender key, or when ex | `vendor/pstack/skills/make-bot-ui/SKILL.md` |  |
 | `no-comments` | Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints. | `vendor/pstack/skills/no-comments/SKILL.md` |  |
+| `no-prose` | Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. | `vendor/pstack/skills/no-prose/SKILL.md` |  |
 | `poteto-help` | Guides users through pstack setup, /poteto-mode, and picking the skill, playbook, or principle for a task. | `vendor/pstack/skills/poteto-help/SKILL.md` |  |
 | `poteto-mode` | poteto's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. | `vendor/pstack/skills/poteto-mode/SKILL.md` |  |
 | `principle-attack-the-premise` | Apply when two or more fixes that share one premise have failed the same gate. | `vendor/pstack/skills/principle-attack-the-premise/SKILL.md` |  |
@@ -166,7 +167,7 @@ Vendored as one whole plugin (subagents, sibling paths, automations). On Cursor 
 | `setup-pstack` | Configure which models pstack uses per role and at what reasoning budget. | `vendor/pstack/skills/setup-pstack/SKILL.md` |  |
 | `sharpen` | Make a task deeper, not bigger, then rewrite the prompt. | `vendor/pstack/skills/sharpen/SKILL.md` |  |
 | `show-me-your-work` | Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, result). | `vendor/pstack/skills/show-me-your-work/SKILL.md` |  |
-| `statechart` | Check a TLA+ model or a Lean 4 proof and draw it as Mermaid. | `vendor/pstack/skills/statechart/SKILL.md` |  |
+| `statechart` | Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. | `vendor/pstack/skills/statechart/SKILL.md` |  |
 | `swarm` | Fan out N parallel workers, drain them, and return one report. | `vendor/pstack/skills/swarm/SKILL.md` |  |
 | `tdd` | Use only when the user explicitly asks for TDD, a failing test, or a regression test, OR when the bug has an obvious cheap local test target. | `vendor/pstack/skills/tdd/SKILL.md` |  |
 | `teach` | Explain a body of work plainly so a person actually understands it. | `vendor/pstack/skills/teach/SKILL.md` |  |
