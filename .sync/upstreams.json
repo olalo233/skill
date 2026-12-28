@@ -25,7 +25,7 @@
     },
     {
       "repo": "mattpocock/skills",
-      "revision": "9d775f407fb793553675fbe2c12749c89263825d",
+      "revision": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",
       "paths": [
         {
           "source": "skills/productivity/grill-me",
@@ -58,7 +58,7 @@
     },
     {
       "repo": "cursor/plugins",
-      "revision": "837719080ab799afe01f1ed142f0feb64a6302bf",
+      "revision": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
       "paths": [
         {
           "source": "pstack/LICENSE",
@@ -122,7 +122,7 @@
     },
     {
       "repo": "addyosmani/agent-skills",
-      "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "revision": "702dac3bb2282d8c88c003acb15070e21331cd08",
       "license": "MIT",
       "paths": [
         {
@@ -193,7 +193,7 @@
     },
     {
       "repo": "GoogleChrome/modern-web-guidance",
-      "revision": "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f",
+      "revision": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
       "license": "Apache-2.0 AND CC-BY-4.0",
       "paths": [
         {
